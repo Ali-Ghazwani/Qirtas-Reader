@@ -1,0 +1,83 @@
+﻿; messages.iss — the Inno setup's own text in English and Arabic.
+; #included by setup.iss, tests/installer/selftest.iss and the scripts the installer tests generate,
+; each of which declares the "en" and "ar" languages. The "ar" language keeps
+; Inno's built-in pages English and left-to-right (ar.isl adds no RightToLeft):
+; only these messages are Arabic. Keep en. and ar. keys paired (a test checks it).
+
+[CustomMessages]
+en.CreateDesktopIcon=Create a &desktop shortcut
+ar.CreateDesktopIcon=إنشاء اختصار على &سطح المكتب
+en.AdditionalIcons=Additional shortcuts:
+ar.AdditionalIcons=اختصارات إضافية:‏
+en.LaunchProgram=Launch %1
+ar.LaunchProgram=تشغيل %1
+en.QirtasUninstallShortcut=Uninstall %1
+ar.QirtasUninstallShortcut=إزالة %1
+en.QirtasTaskAssociate=Add an "Open with Qirtas Reader" entry to .md and .markdown files, and New > Markdown Document
+ar.QirtasTaskAssociate=إضافة خيار «فتح باستخدام قارئ القرطاس» إلى ملفات ‎.md‏ و‎.markdown‏، و«جديد ← Markdown Document»
+en.QirtasOtherSetupNsis=the standard (NSIS) setup
+ar.QirtasOtherSetupNsis=مثبِّت ‎NSIS‏ القياسي
+en.QirtasOtherSetupScope=this setup for a different scope (all users or only one user)
+ar.QirtasOtherSetupScope=هذا المثبِّت لنطاق آخر (لكل المستخدمين أو لمستخدم واحد)‏
+en.QirtasOtherTitle=Qirtas Reader %1 was installed by %2
+ar.QirtasOtherTitle=قارئ القرطاس %1 مثبّت عبر %2
+en.QirtasOtherBody=Remove it from Installed apps in Windows Settings, then run this setup again.%nTo keep your notes and settings, choose "Remove app only" when you remove it.
+ar.QirtasOtherBody=أزله من «التطبيقات المثبتة» في ويندوز، ثم شغّل هذا المثبِّت مرة أخرى.‏%nللاحتفاظ بملاحظاتك وإعداداتك، اختر «إزالة التطبيق فقط» عند الإزالة.‏
+en.QirtasOpenInstalledApps=&Open Installed apps
+ar.QirtasOpenInstalledApps=&فتح «التطبيقات المثبتة»
+en.QirtasSameTitle=Qirtas Reader %1 is already installed
+ar.QirtasSameTitle=قارئ القرطاس %1 مثبّت بالفعل
+en.QirtasSameBody=What would you like to do?%n%nRepair — reinstall the current version.%nCancel — exit Setup without changes.
+ar.QirtasSameBody=ماذا تريد أن تفعل؟‏%n%nإصلاح — إعادة تثبيت الإصدار الحالي.‏%nإلغاء — الخروج من المثبِّت دون تغيير.‏
+en.QirtasRepair=&Repair
+ar.QirtasRepair=&إصلاح
+en.QirtasNewerTitle=A newer version of Qirtas Reader is already installed
+ar.QirtasNewerTitle=إصدار أحدث من قارئ القرطاس مثبّت بالفعل
+en.QirtasNewerBody=Installed version: %1%nThis installer:    %2%n%nDowngrading is not recommended and may corrupt newer settings.
+ar.QirtasNewerBody=الإصدار المثبّت: %1%nهذا المثبِّت: %2%n%nالرجوع إلى إصدار أقدم غير مستحسن، وقد يُفسد الإعدادات الأحدث.‏
+en.QirtasForceDowngrade=&Force install (downgrade)
+ar.QirtasForceDowngrade=&فرض التثبيت (إصدار أقدم)‏
+en.QirtasUpgradeTitle=Upgrading Qirtas Reader
+ar.QirtasUpgradeTitle=ترقية قارئ القرطاس
+en.QirtasUpgradeBody=Upgrading from %1 to %2.%nYour notes and settings will be preserved.
+ar.QirtasUpgradeBody=الترقية من %1 إلى %2.‏%nستُحفظ ملاحظاتك وإعداداتك.‏
+en.QirtasUninstall=Uninstall
+ar.QirtasUninstall=إزالة
+en.QirtasUninstallFormCaption=Uninstall Qirtas Reader
+ar.QirtasUninstallFormCaption=إزالة قارئ القرطاس
+en.QirtasChooseHeading=Choose what to remove
+ar.QirtasChooseHeading=اختر ما تريد إزالته
+en.QirtasChooseIntro=Select whether Qirtas Reader should keep its app data.
+ar.QirtasChooseIntro=حدّد هل تريد الاحتفاظ ببيانات قارئ القرطاس.‏
+en.QirtasAppOnly=Remove app only
+ar.QirtasAppOnly=إزالة التطبيق فقط
+en.QirtasAppOnlyNote=Keep settings and app data for a future reinstall.
+ar.QirtasAppOnlyNote=تُحفظ الإعدادات وبيانات التطبيق لإعادة تثبيت لاحقة.‏
+en.QirtasDeleteData=Remove app and all app data
+ar.QirtasDeleteData=إزالة التطبيق وكل بياناته
+en.QirtasDeleteDataNote=Delete settings, recent paths, permissions, logs, profile data, and cache for this Windows account.
+ar.QirtasDeleteDataNote=تُحذف الإعدادات والمسارات الأخيرة والأذونات والسجلات وبيانات الملف الشخصي وذاكرة التخزين المؤقت في حساب ويندوز الحالي.‏
+en.QirtasNeverDeleted=Your Markdown documents are never deleted.
+ar.QirtasNeverDeleted=لا تُحذف مستندات ‎Markdown‏ الخاصة بك أبدًا.‏
+en.QirtasCancel=Cancel
+ar.QirtasCancel=إلغاء
+en.QirtasResultFormCaption=Qirtas Reader Uninstall
+ar.QirtasResultFormCaption=إزالة قارئ القرطاس
+en.QirtasResultHeading=Some app data could not be removed
+ar.QirtasResultHeading=تعذّرت إزالة بعض بيانات التطبيق
+en.QirtasResultExplanation=The app was uninstalled, but Windows kept the paths below. Close programs using them, then remove the folders manually.
+ar.QirtasResultExplanation=أُزيل التطبيق، لكن ويندوز أبقى المسارات أدناه. أغلق البرامج التي تستخدمها، ثم احذف المجلدات يدويًا.‏
+en.QirtasNotTouched=Your Markdown documents were not touched.
+ar.QirtasNotTouched=لم تُمسّ مستندات ‎Markdown‏ الخاصة بك.‏
+en.QirtasClose=Close
+ar.QirtasClose=إغلاق
+en.QirtasDirEmpty=Please choose an installation folder.
+ar.QirtasDirEmpty=اختر مجلد التثبيت.‏
+en.QirtasDirTooLong=The installation path is too long.%nIt must be shorter than %1 characters.
+ar.QirtasDirTooLong=مسار التثبيت طويل جدًا.‏%nيجب أن يكون عدد أحرفه أقل من %1.‏
+en.QirtasDirTrailing=The installation path must not end with a backslash (\).
+ar.QirtasDirTrailing=يجب ألا ينتهي مسار التثبيت بشرطة مائلة عكسية (\).‏
+en.QirtasDirInvalid=That installation path is not valid.%nChoose a folder on an existing drive (not a drive root such as C:\).
+ar.QirtasDirInvalid=مسار التثبيت هذا غير صالح.‏%nاختر مجلدًا على محرك أقراص موجود (وليس جذر محرك أقراص مثل ‎C:\‏).‏
+en.QirtasDirSpace=Not enough free disk space on %1.%nQirtas Reader needs at least %2 MB free.
+ar.QirtasDirSpace=لا توجد مساحة حرة كافية على %1.‏%nيحتاج قارئ القرطاس إلى مساحة حرة لا تقل عن %2 MB.‏

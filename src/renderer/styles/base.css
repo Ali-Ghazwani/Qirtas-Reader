@@ -1,0 +1,123 @@
+/* ── Self-hosted fonts  ─────────────────────────────────────────
+   woff2 from @fontsource, served from resources/vendor/fonts/ — 0 runtime network.
+   Literata/Inter/JetBrains are VARIABLE fonts: one file per family covers the whole
+   weight range the app needs (and Literata carries the optical-size axis). IBM Plex
+   Sans Arabic ships as four static weights. font-synthesis:none (on body) means
+   the real weights are used — the browser never fakes bold or italic. */
+@font-face {
+  font-family: 'Literata'; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url('../../../resources/vendor/fonts/literata-latin-opsz-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Literata'; font-style: italic; font-weight: 200 900; font-display: swap;
+  src: url('../../../resources/vendor/fonts/literata-latin-opsz-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter'; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url('../../../resources/vendor/fonts/inter-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  /* Real italic — font-synthesis:none means body <em> (Inter --sans) would otherwise
+     render upright. */
+  font-family: 'Inter'; font-style: italic; font-weight: 400 600; font-display: swap;
+  src: url('../../../resources/vendor/fonts/inter-latin-wght-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url('../../../resources/vendor/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  /* Real italic for code comments/emphasis (--mono). */
+  font-family: 'JetBrains Mono'; font-style: italic; font-weight: 400 500; font-display: swap;
+  src: url('../../../resources/vendor/fonts/jetbrains-mono-latin-wght-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('../../../resources/vendor/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('../../../resources/vendor/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('../../../resources/vendor/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('../../../resources/vendor/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2') format('woff2');
+}
+:root {
+  font-size: 16px; /* rem base for app-wide zoom */
+  color-scheme: light; /* paint native scrollbars/overscroll/controls light to match the theme */
+  --paper: #FCFCFB;
+  --paper-deep: #F2F3F3;
+  --paper-edge: #E8EAEB;
+  /* The light ground Mermaid's pinned 'default' theme is drawn for; no theme overrides it */
+  --diagram-paper: #FCFCFB;
+  --desk: #E4E6E9;
+  --desk-2: #DBDEE2;
+  --desk-3: #CFD3D8;
+  --ink: #0F1217;
+  --ink-soft: #3A414B;
+  --ink-mute: #59616D;
+  --ink-faint: #9AA1AA;
+  --rule: rgba(15, 18, 23, 0.11);
+  --rule-2: rgba(15, 18, 23, 0.2);
+  --rule-3: rgba(15, 18, 23, 0.36);
+  --accent: #3B3FE6;
+  --accent-fill: #3B3FE6;
+  --accent-soft: #E6E7FC;
+  --ltr: #3B3FE6;
+  --ltr-ink: #2D31C4;
+  --rtl: #E2461F;
+  --rtl-ink: #B33410;
+  --hl-bg: rgba(255, 208, 0, 0.42);
+  --mark-solid: #E8B800;
+  --find-hit: #FFE45C;
+  /* Text on a find match. The match is yellow in every theme, so its text stays dark in Ink
+     and Oasis too (their --ink is light: 1.2:1 on yellow). */
+  --find-ink: #1A1408;
+  --gold: #8A5A00;
+  --teal: #0E7C7B;
+  --plum: #8A3FB0;
+  --green: #127A4A;
+  --caution: #B5173F;
+  --bad: #B3261E;
+  --backdrop: #12151A;
+  --shade: rgba(15, 18, 23, 0.38);
+  --toast-error: #FF845F;
+  --toast-ok: #5FD39A;
+  --toast-info: #E5B04A;
+  --tip-bg: #12151A;
+  --tip-fg: #F2F3F4;
+  --shadow-sheet: 0 1px 0 rgba(15, 18, 23, 0.05), 0 28px 60px -34px rgba(15, 18, 23, 0.38), 0 2px 10px -4px rgba(15, 18, 23, 0.1);
+  --shadow-pop: 0 22px 54px -14px rgba(15, 18, 23, 0.4), 0 0 0 1px var(--rule-2);
+  --close-red: #E81123;
+  --statusbar-bg: var(--desk);
+  --statusbar-fg: var(--ink-soft);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* One radius scale for the whole UI: every control picks one of these three. Deliberately NOT tokenised: 0 (sharp corners), 2/3/4px (fine needle radii) and
+     the pill/circle shapes (50% / 99px / 999px). */
+  --r-sm: 6px;
+  --r-md: 9px;
+  --r-lg: 12px;
+
+  --titlebar-h: 78px;
+  --top-h: 44px;
+  --tabs-h: 34px;
+  --titlebar-font: 0.8125rem;
+  --titlebar-icon: 16px;
+  --statusbar-h: 30px;
+  --statusbar-font: 0.71875rem;
+  --sidebar-w: 19.5rem;
+  --inspector-w: 20rem;
+
+  --serif: 'Literata', 'IBM Plex Sans Arabic', Georgia, serif;
+  /* The bundled Arabic face comes second so Latin still draws in Inter / JetBrains
+     Mono, and Arabic in the chrome and in code does not fall to whatever the OS picks. */
+  --sans: 'Inter', 'IBM Plex Sans Arabic', system-ui, 'Segoe UI', 'Noto Sans Arabic', Tahoma, sans-serif;
+  --mono: 'JetBrains Mono', 'IBM Plex Sans Arabic', ui-monospace, Consolas, monospace;
+  --arabic: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+}

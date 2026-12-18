@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "expectedTotal": 214,
+  "fingerprintSha256": "454e80c6dd8e33d9ccf2ab982da8b90183c14d2273674ddc6e9918959da5a467",
+  "countsByRule": {
+    "no-unsanitized/property": 18,
+    "security/detect-non-literal-fs-filename": 56,
+    "security/detect-non-literal-regexp": 5,
+    "security/detect-object-injection": 124,
+    "security/detect-unsafe-regex": 11
+  }
+}

@@ -1,0 +1,16 @@
+title = "Qirtas Reader gitleaks config"
+
+# gitleaks reads this file in CI (`gitleaks git .`); scripts/audit-secrets-fulltree.js merges
+# the allowlist below into the default config it builds for the full-tree scan.
+[extend]
+useDefault = true
+
+# Reviewed false positive: minified Mermaid code, not a key. The bundle is rebuilt by
+# scripts/sync-vendor.js, so a line-number fingerprint goes stale; `npm run vendor:check`
+# pins its bytes to the locked sources, which is what makes skipping this one file safe.
+# Never widen this to a directory.
+[allowlist]
+description = "Vendored Mermaid bundle (bytes pinned by vendor:check)"
+paths = [
+    '''(?:^|/)resources/vendor/mermaid/mermaid\.min\.js$''',
+]

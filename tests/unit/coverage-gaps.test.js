@@ -1,0 +1,76 @@
+/**
+ * coverage-gaps.test.js — pins remaining edge branches across new modules.
+ */
+import { describe, test, expect } from 'vitest';
+import { sanitizeHtml, sanitizeSvg } from '../../src/renderer/markdown/trusted.js';
+import { parseFrontMatter } from '../../src/renderer/markdown/frontmatter.js';
+import { t } from '../../src/renderer/locale.js';
+import { activeHeading } from '../../src/renderer/components/outline.js';
+import { resolveDirection } from '../../src/renderer/bidi.js';
+import { migrate, createSettingsStore, defaultSettings } from '../../src/main/settings.js';
+import path from 'node:path';
+
+describe('trusted.js guards', () => {
+  test('no DOMPurify → empty string', () => {
+    expect(sanitizeHtml('<p>x</p>', null)).toBe('');
+    expect(sanitizeSvg('<svg/>', undefined)).toBe('');
+  });
+});
+
+describe('frontmatter edge', () => {
+  test('null input', () => expect(parseFrontMatter(null)).toEqual({ data: {}, body: '' }));
+});
+
+describe('locale fallback', () => {
+  test('missing key in ar falls back to en', () => {
+    expect(t('status.markdown', 'ar')).toBe('ماركداون');
+    expect(t('menu.file', 'zz')).toBe('File'); // unknown locale → en table
+  });
+});
+
+describe('outline guards', () => {
+  test('activeHeading empty offsets', () => expect(activeHeading(0, [])).toBe(-1));
+});
+
+describe('bidi edge', () => {
+  // (the dead `stepCaret` helper and its clamp assertion were deleted with it.)
+  test('resolveDirection non-string falls back to the inherited direction', () => {
+    expect(resolveDirection(123, 'rtl')).toBe('rtl');
+  });
+});
+
+describe('settings save/lastSession', () => {
+  test('migrate keeps a valid lastSession', () => {
+    const m = migrate({ lastSession: { vaultId: 'cap-v', openPaths: ['a', 1], activePath: 'a' } });
+    expect(m.lastSession.vaultId).toBe('cap-v');
+    expect(m.lastSession.openPaths).toEqual(['a']); // non-strings dropped
+  });
+  test('save returns error when fs throws', () => {
+    const fs = { writeFileSync: () => { throw new Error('ro'); }, renameSync: () => {}, readFileSync: () => { throw new Error('no'); } };
+    const store = createSettingsStore({ fs, path, userDataDir: '/ud' });
+    expect(store.save(defaultSettings())).toEqual({ error: 'write-failed' });
+  });
+});
+
+describe('context-menu defaults + settings enums (branch coverage)', () => {
+  test('builder default isOpenable (no deps) → no open-link', async () => {
+    const { buildContextMenuTemplate } = await import('../../src/main/context-menu.js');
+    const t = buildContextMenuTemplate({ linkURL: 'https://x', isEditable: false });
+    expect(t.some(i => i.id === 'open-link')).toBe(false); // default () => false
+    const t2 = buildContextMenuTemplate({ mediaType: 'image', isEditable: false }); // no srcURL
+    expect(t2.some(i => i.id === 'copy-image-address')).toBe(false);
+  });
+  test('migrate honors all enum + window branches', async () => {
+    const { migrate } = await import('../../src/main/settings.js');
+    const m = migrate({
+      uiDirection: 'rtl', uiLocale: 'ar', calendar: 'hijri',
+      sidebarVisible: false, inspectorVisible: false,
+      window: { x: 10, y: 20, w: 900, h: 700, maximized: true },
+    });
+    expect(m).toMatchObject({
+      uiDirection: 'rtl', uiLocale: 'ar', calendar: 'hijri',
+      sidebarVisible: false, inspectorVisible: false,
+    });
+    expect(m.window).toMatchObject({ x: 10, y: 20, w: 900, h: 700, maximized: true });
+  });
+});

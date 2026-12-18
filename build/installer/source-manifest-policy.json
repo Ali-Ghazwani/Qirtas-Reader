@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "electronVersion": "44.9.3",
+  "executable": {
+    "path": "Qirtas Reader.exe",
+    "productName": "Qirtas Reader",
+    "companyName": "Ali Ghazwani",
+    "signer": "Ali Ghazwani"
+  },
+  "files": [
+    "Qirtas Reader.exe",
+    "chrome_100_percent.pak",
+    "chrome_200_percent.pak",
+    "d3dcompiler_47.dll",
+    "dxcompiler.dll",
+    "dxil.dll",
+    "ffmpeg.dll",
+    "icudtl.dat",
+    "LICENSE.electron.txt",
+    "LICENSES.chromium.html",
+    "locales/ar.pak",
+    "locales/en-US.pak",
+    "resources.pak",
+    "resources/app.asar",
+    "resources/markdown-file-icon.ico",
+    "snapshot_blob.bin",
+    "v8_context_snapshot.bin",
+    "vk_swiftshader_icd.json",
+    "vk_swiftshader.dll",
+    "vulkan-1.dll"
+  ]
+}

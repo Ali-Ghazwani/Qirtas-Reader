@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "generator": "scripts/dependency-license-inventory.js@1",
+  "source": "package-lock.json",
+  "sourceSha256": "bed078e7d94387b6a453eac2222cf257bedc398c1c819dd2bdb6169955a99f64",
+  "lockfileVersion": 3,
+  "packageEntries": 661,
+  "uniquePackageNames": 597,
+  "missingLicenseEntries": 1,
+  "licenses": {
+    "(MIT OR CC0-1.0)": 1,
+    "(MPL-2.0 OR Apache-2.0)": 1,
+    "(WTFPL OR MIT)": 1,
+    "0BSD": 1,
+    "Apache-2.0": 31,
+    "BSD-2-Clause": 19,
+    "BSD-3-Clause": 20,
+    "BlueOak-1.0.0": 12,
+    "CC0-1.0": 1,
+    "EPL-2.0": 1,
+    "ISC": 74,
+    "MISSING": 1,
+    "MIT": 478,
+    "MIT-0": 2,
+    "MPL-2.0": 14,
+    "Python-2.0": 1,
+    "Unlicense": 1,
+    "WTFPL": 1,
+    "WTFPL OR ISC": 1
+  }
+}
